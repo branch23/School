@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>啤酒釀造與品評參訪行程</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+  background:
+    radial-gradient(circle at top left, #ffe8b8, transparent 35%),
+    radial-gradient(circle at top right, #d7ecff, transparent 35%),
+    linear-gradient(135deg, #f7f4ee, #eef4ff);
+  color: #2b2b2b;
+}
+
+.container {
+  max-width: 950px;
+  margin: auto;
+  padding: 22px;
+}
+
+.hero {
+  margin-top: 18px;
+  padding: 34px 24px;
+  text-align: center;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.12);
+  border: 1px solid rgba(255,255,255,0.8);
+}
+
+.badge {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fff2d8;
+  color: #9a6400;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: 1px;
+}
+
+.hero p {
+  margin: 12px 0 0;
+  color: #666;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.info-card {
+  background: rgba(255,255,255,0.82);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+  border: 1px solid rgba(255,255,255,0.9);
+}
+
+.info-card span {
+  display: block;
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.info-card strong {
+  font-size: 18px;
+}
+
+.day {
+  margin-top: 34px;
+}
+
+.day-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.day-label {
+  background: linear-gradient(135deg, #2f5d9f, #5e8fe0);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 16px;
+  font-weight: 800;
+}
+
+.day-title h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 18px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: linear-gradient(#2f5d9f, #f0b23c);
+  border-radius: 999px;
+}
+
+.item {
+  position: relative;
+  margin-bottom: 16px;
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.88);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+  border: 1px solid rgba(255,255,255,0.9);
+}
+
+.item::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 24px;
+  width: 13px;
+  height: 13px;
+  background: #2f5d9f;
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(47,93,159,0.18);
+}
+
+.time {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #edf4ff;
+  color: #2f5d9f;
+  font-weight: 800;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.location {
+  font-size: 21px;
+  font-weight: 850;
+  margin-bottom: 6px;
+}
+
+.note {
+  color: #5d5d5d;
+  line-height: 1.7;
+}
+
+.map-btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 11px 15px;
+  background: linear-gradient(135deg, #2f5d9f, #477bd1);
+  color: white;
+  text-decoration: none;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 8px 18px rgba(47,93,159,0.25);
+}
+
+.map-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.hotel {
+  background: linear-gradient(135deg, #2f5d9f, #1f3f73);
+  color: white;
+}
+
+.hotel .time {
+  background: rgba(255,255,255,0.18);
+  color: white;
+}
+
+.hotel .note {
+  color: #eef4ff;
+}
+
+.hotel .map-btn {
+  background: white;
+  color: #2f5d9f;
+}
+
+.footer {
+  margin: 36px 0 12px;
+  text-align: center;
+  color: #777;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 16px;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .item {
+    padding: 16px;
+  }
+
+  .location {
+    font-size: 19px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <section class="hero">
+    <div class="badge">Study Tour / Brewery Visit</div>
+    <h1>🍺 啤酒釀造與品評參訪行程</h1>
+    <p>探索啤酒釀造工藝・品評體驗・兩日參訪行程</p>
+  </section>
+
+  <section class="info-grid">
+    <div class="info-card">
+      <span>📅 日期</span>
+      <strong>5月3日（日）～5月4日（一）</strong>
+    </div>
+    <div class="info-card">
+      <span>👥 人數</span>
+      <strong>25 人</strong>
+    </div>
+    <div class="info-card">
+      <span>📍 集合地點</span>
+      <strong>5/3 上午 08:00<br>校門口噴水池前</strong>
+    </div>
+  </section>
+
+  <section class="day">
+    <div class="day-title">
+      <div class="day-label">Day 1</div>
+      <h2>5/3 宜蘭參訪</h2>
+    </div>
+
+    <div class="timeline">
+
+      <div class="item">
+        <div class="time">07:50 - 08:00</div>
+        <div class="location">校門噴水池集合</div>
+        <div class="note">請準時集合，確認人數與行前提醒。</div>
+      </div>
+
+      <div class="item">
+        <div class="time">08:10</div>
+        <div class="location">出發</div>
+        <div class="note">途中於南投或關西休息站停留約 20 分鐘。</div>
+      </div>
+
+      <div class="item">
+        <div class="time">13:00 - 14:30</div>
+        <div class="location">蘭陽蘆花雞餐廳</div>
+        <div class="note">
+          午餐，停留約 1 小時<br>
+          宜蘭縣礁溪鄉十六結路31-12號
+        </div>
+        <a class="map-btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=宜蘭縣礁溪鄉十六結路31-12號">🧭 Google 導航</a>
+      </div>
+
+      <div class="item">
+        <div class="time">15:00</div>
+        <div class="location">吉姆老爹啤酒工廠</div>
+        <div class="note">
+          停留約 1.5～2 小時<br>
+          宜蘭縣員山鄉員山路二段411號
+        </div>
+        <a class="map-btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=宜蘭縣員山鄉員山路二段411號">🧭 Google 導航</a>
+      </div>
+
+      <div class="item hotel">
+        <div class="time">16:30</div>
+        <div class="location">富翔大飯店</div>
+        <div class="note">
+          晚餐自理<br>
+          宜蘭縣宜蘭市校舍路19號
+        </div>
+        <a class="map-btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=宜蘭縣宜蘭市校舍路19號">🧭 Google 導航</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="day">
+    <div class="day-title">
+      <div class="day-label">Day 2</div>
+      <h2>5/4 啤酒廠參訪與返程</h2>
+    </div>
+
+    <div class="timeline">
+
+      <div class="item">
+        <div class="time">08:00</div>
+        <div class="location">飯店早餐</div>
+        <div class="note">享用早餐，準備第二天參訪行程。</div>
+      </div>
+
+      <div class="item">
+        <div class="time">08:50</div>
+        <div class="location">烏鷺啤酒廠</div>
+        <div class="note">
+          停留約 1 小時<br>
+          宜蘭縣宜蘭市中山路五段270號
+        </div>
+        <a class="map-btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=宜蘭縣宜蘭市中山路五段270號">🧭 Google 導航</a>
+      </div>
+
+      <div class="item">
+        <div class="time">10:00</div>
+        <div class="location">出發前往蔡氏釀酒</div>
+        <div class="note">搭車前往下一個參訪地點。</div>
+      </div>
+
+      <div class="item">
+        <div class="time">12:00</div>
+        <div class="location">甕窯雞新竹店</div>
+        <div class="note">
+          午餐，停留約 1 小時<br>
+          新竹縣芎林鄉富林路二段729號
+        </div>
+        <a class="map-btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=新竹縣芎林鄉富林路二段729號">🧭 Google 導航</a>
+      </div>
+
+      <div class="item">
+        <div class="time">14:30</div>
+        <div class="location">蔡氏釀酒啤酒廠</div>
+        <div class="note">
+          停留約 1.5 小時<br>
+          南投縣草屯鎮碧山路1146號
+        </div>
+        <a class="map-btn" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=南投縣草屯鎮碧山路1146號">🧭 Google 導航</a>
+      </div>
+
+      <div class="item">
+        <div class="time">16:00</div>
+        <div class="location">賦歸</div>
+        <div class="note">約 18:00 可抵達學校。</div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="footer">
+    © 2026 啤酒釀造與品評參訪行程
+  </div>
+
+</div>
+
+</body>
+</html>
